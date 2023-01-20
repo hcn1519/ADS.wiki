@@ -34,4 +34,19 @@ $ ssh [ics-username]@sora3.ics.uci.edu # use your own ICS account for [ics-usern
 
 Enter your ICS account password and you can connect SORA2/3.
 
-### 3. 
+### 3. Running Apollo
+
+Since we are not using `/home/username` directory, move to the `/data/disk02` (ask correct path to your advisor) and create your personal directory.
+
+```
+cd /data/disk02
+mkdir [your username]
+cd [your username]
+```
+
+Clone Apollo project to your personal directory.
+
+```
+git clone https://github.com/ApolloAuto/apollo
+```
+
