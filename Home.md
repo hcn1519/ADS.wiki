@@ -18,11 +18,19 @@ We cannot access SORA2/3, just with our ICS account. Your advisor should send em
 
 ### 2. Connecting with SORA2/3
 
+- UCI VPN
 
 You need to have UCI VPN access to connect SORA2/3.([UCI VPN](https://www.oit.uci.edu/services/security/vpn/)) You will see below result, if you succeed to access UCI VPN.
 
 <img width="542" alt="vpn" src="https://user-images.githubusercontent.com/13018877/213805400-899c25b1-c2d4-4b67-96b9-e54ce01cb8bb.png">
 
+- SSH connection
 
-If you have proper authorization you can connect 
+Now, you are ready to access SORA2/3. Open up your terminal application and run below command.
+
+```shell
+$ ssh [ics-username]@sora3.ics.uci.edu
+```
+
+Enter your ICS account password and you can connect SORA2/3.
 
