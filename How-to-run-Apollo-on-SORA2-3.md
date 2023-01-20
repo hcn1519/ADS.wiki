@@ -6,25 +6,25 @@ In this document, you can learn how to run your Apollo application on SORA2/3.
 
 You first need to have authorization to access SORA2/3. 
 
-#### 1. Getting ICS Account
+#### Getting ICS Account
 
 First, you need to have ICS account. If you already have yours, you can skip this process.
 
 Go to [ICS Account Activation](https://www.ics.uci.edu/~lab/students/acct_activate.php), and create your account. If you have problems, ask it to helpdesk@ics.uci.edu.
 
-#### 2. Request authorization to your advisor
+#### Request authorization to your advisor
 
 We cannot access SORA2/3, just with our ICS account. Your advisor should send email to helpdesk@ics.uci.edu allowance of accessing SORA2/3.
 
 ### 2. Connecting with SORA2/3
 
-- UCI VPN
+#### UCI VPN
 
 You need to have UCI VPN access to connect SORA2/3.([UCI VPN](https://www.oit.uci.edu/services/security/vpn/)) You will see below result, if you succeed to access UCI VPN.
 
 <img width="542" alt="vpn" src="https://user-images.githubusercontent.com/13018877/213805400-899c25b1-c2d4-4b67-96b9-e54ce01cb8bb.png">
 
-- SSH connection
+#### SSH connection
 
 Now, you are ready to access SORA2/3. Open up your terminal application and run below command.
 
