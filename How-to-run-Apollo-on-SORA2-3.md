@@ -56,7 +56,7 @@ Since we have restricted permissions to run sudo command in SORA2/3, we cannot e
 
 3. Copy and paste `sudo_dev_start.sh` and `sudo_dev_into.sh` from [UCI-SORA-LAB](https://github.com/UCI-SORA-LAB/apollo/tree/automation/docker/scripts) to your repository.
 
-4. Replace values of sudo_dev_start.sh [34-37](https://github.com/UCI-SORA-LAB/apollo/blob/automation/docker/scripts/sudo_dev_start.sh#L34-L37) lines to below code.
+4. Replace values of `sudo_dev_start.sh` [34-37](https://github.com/UCI-SORA-LAB/apollo/blob/automation/docker/scripts/sudo_dev_start.sh#L34-L37) lines to below code.
 
 ```
 VERSION_X86_64="dev-x86_64-18.04-20221124_1708"
@@ -65,7 +65,7 @@ TESTING_VERSION_X86_64="dev-x86_64-18.04-testing-20210112_0008"
 VERSION_AARCH64="dev-aarch64-18.04-20201218_0030"
 ```
 
-These are the version in `/docker/scripts/dev_start.sh`'s 30-33 lines.
+These codes come from `/docker/scripts/dev_start.sh`'s 30-33 lines.
 
 5. Run `./sudo_dev_start.sh` to create docker container, and execute `./sudo_dev_into.sh` to get into the docker.
 
