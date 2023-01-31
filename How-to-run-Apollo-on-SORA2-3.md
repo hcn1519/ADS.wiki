@@ -74,4 +74,11 @@ These codes come from `/docker/scripts/dev_start.sh`'s 30-33 lines.
 ./docker/scripts/sudo_dev_into.sh
 ```
 
+6. If you successfully enter into the docker, build Apollo from there and run DreamView.
 
+```
+./apollo.sh build
+./scripts/bootstrap.sh
+```
+
+Now you are ready to use Apollo!
