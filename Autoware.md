@@ -12,6 +12,10 @@ https://github.com/autowarefoundation/autoware/blob/main/docker/README.md
 https://husarion.com/tutorials/ros2-tutorials/autoware-auto-sim-demo/#start-ade
 
 ```
+rocker --nvidia --x11 --user --volume ./autoware_map \
+ -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
+
+
 sudo rocker -e LIBGL_ALWAYS_SOFTWARE=1 --x11 --user \
   --volume ./autoware_map \
   -- ghcr.io/autowarefoundation/autoware-universe:latest-prebuilt
