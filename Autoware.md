@@ -16,6 +16,15 @@ rocker --nvidia --x11 --user --volume ./autoware_map \
  -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
 ```
 
+## Build Failure Troubleshooting
+
+```
+MAKEFLAGS="-j1" colcon build --executor sequential --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
+
+
+
 ```
 rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
