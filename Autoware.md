@@ -8,9 +8,6 @@ https://tier4.github.io/scenario_simulator_v2-docs/user_guide/QuickStart/
 
 # Autoware
 
-https://github.com/autowarefoundation/autoware/blob/main/docker/README.md
-https://husarion.com/tutorials/ros2-tutorials/autoware-auto-sim-demo/#start-ade
-
 ```
 rocker --nvidia --x11 --user --volume ./autoware_map \
  -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
