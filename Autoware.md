@@ -31,7 +31,7 @@ vcs import src < simulator.repos
 MAKEFLAGS="-j1" colcon build --executor sequential --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
-- Default autoware builiding option need lots of memory(more than 32GB). It fails building when we don't have enough memory especially building simulators. A workaround for this issue is to limit the memory usage of the build task.
+- Default autoware builiding option need lots of memory(more than 32GB). Building application will fail if the machine do not have enough memory especially building simulators. A workaround for this issue is to limit the memory usage of the build task.
 - https://github.com/ros2/rosbag2/issues/872#issuecomment-1243003227
 
 4. Running Simulator with sample map
