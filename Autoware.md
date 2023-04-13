@@ -3,21 +3,17 @@
 - Autoware docker - [Autoware Docker Installation](https://autowarefoundation.github.io/autoware-documentation/main/installation/autoware/docker-installation/)
 - simulator - [tier4 - quick start](https://tier4.github.io/scenario_simulator_v2-docs/user_guide/QuickStart/)
 
-# Launch Autoware Docker  
+# Tips for building Autoware
 
-- Set up the volume for both autoware and autoware_map
-- We cannot run simulator with docker for quick start
+1. We cannot run simulator with docker for quick start.
 
 ```shell
-cd username # autoware, autoware_map directories are located
+cd username # move where autoware, autoware_map directories are located
 rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
 ```
 
----
-# In Docker
-
-1. Download Source codes from remote repositories
+2. If you want to run simulator, make sure you fetch `simulator.repos`.
 
 - create src directory in `autoware/`
 
@@ -27,16 +23,21 @@ vcs import src < autoware.repos
 vcs import src < simulator.repos
 ```
 
-2. Build Autoware
+3. Make sure you not skipping update `ros` packages when building the Autoware
 
 ```shell
-MAKEFLAGS="-j1" colcon build --executor sequential --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+sudo apt update
+rosdep update
+rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 ```
 
-- Default autoware builiding option need lots of memory(more than 32GB). Building Autoware will fail if the machine do not have enough memory especially building simulators. A workaround for this issue is to limit the memory usage of the build task.
-- https://github.com/ros2/rosbag2/issues/872#issuecomment-1243003227
+4. Make sure you sourcing the workspace setup script when executing the Autoware
 
-4. Running Simulator
+```shell
+source install/setup.bash
+```
+
+5. Command for running Simulator
 
 - Simply running Autoware simulator with sample map
 
@@ -56,4 +57,24 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
   scenario:='$(find-pkg-share scenario_test_runner)/scenario/sample.yaml' \
   sensor_model:=sample_sensor_kit \
   vehicle_model:=sample_vehicle
+```
+
+# Trouble Shooting
+
+1. Insufficient memory for building Autoware
+
+- Default autoware builiding option need lots of memory(more than 32GB). Building Autoware will fail if the machine do not have enough memory especially building simulators. A workaround for this issue is to limit the memory usage of the build task.
+- https://github.com/ros2/rosbag2/issues/872#issuecomment-1243003227
+
+```shell
+MAKEFLAGS="-j1" colcon build --executor sequential --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
+2. Scenario simulator unable to play ego car’s trajectory.
+
+- This issue is caused by leftover processes. The sample scenario in ㅁutoware (`sample.yaml`) reproduces three different scenarios. Autoware turns the simulator on and off whenever you start a new scenario. However, sometimes the simulator does not turn off correctly. In this case, you can use the command below to kill the remaining processes. (It will kill `ros` related processes.)
+- https://github.com/tier4/scenario_simulator_v2/issues/974
+
+```
+ps aux | grep ros | head -n -1 | awk '{ print $2 }' | xargs kill -9
 ```
