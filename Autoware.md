@@ -23,7 +23,7 @@ vcs import src < autoware.repos
 vcs import src < simulator.repos
 ```
 
-3. Make sure you are not skipping update `ros` packages when building the Autoware
+3. Make sure you are not skipping update `ros` packages before building the Autoware
 
 ```shell
 sudo apt update
