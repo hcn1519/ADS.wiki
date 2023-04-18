@@ -84,6 +84,8 @@ ps aux | grep ros | head -n -1 | awk '{ print $2 }' | xargs kill -9
 
 # AWSIM
 
+- https://github.com/tier4/autoware-online-document/tree/main#how-to-set-up-a-development-environment
+
 ```shell
 rocker --nvidia --x11 --user --privileged --network=host --volume ./nishishinjuku_autoware_map --volume ./AWSIM_v1.1.0 --volume /tmp -- ghcr.io/tier4/online:humble-awsim-stable-prebuilt-cuda
 ````
