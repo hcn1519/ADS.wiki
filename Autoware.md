@@ -13,6 +13,9 @@ rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
 ```
 
+```shell
+rocker --nvidia --x11 --user --volume ./autoware_map -- ghcr.io/tier4/online:humble-awsim-stable-prebuilt-cuda
+```
 2. If you want to run a simulator, fetch `simulator.repos`.
 
 - create src directory in `autoware/`
@@ -77,4 +80,17 @@ The sample scenario in Autoware (`sample.yaml`) reproduces three different scena
 
 ```shell
 ps aux | grep ros | head -n -1 | awk '{ print $2 }' | xargs kill -9
+```
+
+# AWSIM
+
+```shell
+rocker --nvidia --x11 --user --privileged --network=host --volume ./nishishinjuku_autoware_map --volume ./AWSIM_v1.1.0 --volume /tmp -- ghcr.io/tier4/online:humble-awsim-stable-prebuilt-cuda
+````
+
+```shell
+ros2 launch autoware_launch e2e_simulator.launch.xml \
+vehicle_model:=sample_vehicle \
+sensor_model:=awsim_sensor_kit \
+map_path:=./nishishinjuku_autoware_map
 ```
