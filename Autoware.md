@@ -18,9 +18,6 @@ rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
 ```
 
-```shell
-rocker --nvidia --x11 --user --volume ./autoware_map -- ghcr.io/tier4/online:humble-awsim-stable-prebuilt-cuda
-```
 2. If you want to run a simulator, fetch `simulator.repos`.
 
 - create src directory in `autoware/`
