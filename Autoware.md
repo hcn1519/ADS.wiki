@@ -70,9 +70,10 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
 
 Building Autoware will fail if the machine lacks memory, especially building simulators. A workaround for this issue is to limit the memory usage of the build task.- The default Autoware building option needs lots of memory(more than 32GB).
 - https://github.com/ros2/rosbag2/issues/872#issuecomment-1243003227
+- https://answers.ros.org/question/304300/compilling-ros2-on-rasperry-pi/?answer=304668#post-id-304668
 
 ```shell
-MAKEFLAGS="-j1" colcon build --executor sequential --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+MAKEFLAGS="-j4 -l3" colcon build --executor sequential --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
 2. Scenario simulator unable to play ego car’s trajectory.
