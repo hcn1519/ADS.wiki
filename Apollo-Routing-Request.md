@@ -43,3 +43,48 @@ message RoutingRequest {
 ```
 
 
+# Pose
+
+- src ref: `/apollo/modules/dreamview/frontend/src/components/Navigation/index.js`
+
+```javascript
+
+export default class Navigation extends React.Component {
+  constructor(props) {
+    super(props);
+
+    this.scriptOnLoadHandler = this.scriptOnLoadHandler.bind(this);
+
+    if (!MAP_NAVIGATOR.mapAPILoaded) {
+      let onLoad = () => {
+        console.log('Map API script loaded.');
+      };
+      if (PARAMETERS.navigation.map === 'BaiduMap') {
+        // For Baidu Map, the callback function is set in the window Object level
+        window.initMap = this.scriptOnLoadHandler;
+      } else if (PARAMETERS.navigation.map === 'GoogleMap') {
+        // For Google Map, the callback function is set from the <Script>
+        onLoad = this.scriptOnLoadHandler;
+      }
+
+      loadScriptAsync({
+        url: PARAMETERS.navigation.mapAPiUrl,
+        onLoad,
+        onError: () => {
+          console.log('Failed to load map api');
+        },
+      });
+    }
+  }
+```
+
+- src ref: `/apollo/modules/dreamview/frontend/dist/parameters.json`
+
+```json
+{
+    "navigation": {
+        "map": "BaiduMap",
+        "mapAPiUrl": "https://api.map.baidu.com/api?v=3.0&ak=0kKZnWWhXEPfzIkklmzAa3dZ&callback=initMap"
+    }
+}
+```
