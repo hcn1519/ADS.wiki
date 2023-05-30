@@ -1,4 +1,22 @@
-Sample
+## Initial Pose Setup Log
+
+
+```
+[initial_pose_adaptor-36] [INFO] [1685483977.391054473] [default_ad_api.helpers.initial_pose_adaptor]: map fit1: 87026.141 41483.199 0.000
+[initial_pose_adaptor-36] [INFO] [1685483977.391600165] [default_ad_api.helpers.initial_pose_adaptor]: Send request to map_loader
+[initial_pose_adaptor-36] [INFO] [1685483977.392225698] [default_ad_api.helpers.initial_pose_adaptor]: Loaded partial pcd map from map_loader (grid size: 0)
+[initial_pose_adaptor-36] Failed to find match for field 'x'.
+[initial_pose_adaptor-36] Failed to find match for field 'y'.
+[initial_pose_adaptor-36] Failed to find match for field 'z'.
+[initial_pose_adaptor-36] [INFO] [1685483977.392324268] [default_ad_api.helpers.initial_pose_adaptor]: map fit2: 87026.141 41483.199 0.000
+[initial_pose_adaptor-36] [INFO] [1685483977.392430580] [default_ad_api.helpers.initial_pose_adaptor]: client call: /api/localization/initialize
+[component_container_mt-34] [INFO] [1685483977.393076516] [default_ad_api.node.localization]: server call: /api/localization/initialize
+[component_container_mt-34] [INFO] [1685483977.393596417] [default_ad_api.node.localization]: client call: /localization/initialize
+[pose_initializer_node-46] [INFO] [1685483977.394006699] [pose_initializer_node]: server call: /localization/initialize
+[pose_initializer_node-46] [INFO] [1685483977.394288251] [pose_initializer_node]: server exit: /localization/initialize
+```
+
+## Sample
 
 ```yaml
 
