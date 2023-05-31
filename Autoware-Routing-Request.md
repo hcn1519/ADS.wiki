@@ -1,3 +1,23 @@
+# Load Borregas Ave Map
+
+
+```shell
+rocker --nvidia --x11 --user --volume ./autoware --volume ./borregasave_map \
+-- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
+```
+
+```shell
+cd Desktop/changnam/autoware
+source install/setup.bash
+```
+
+```shell
+ros2 launch autoware_launch planning_simulator.launch.xml \
+map_path:=../borregasave_map \
+vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
+```
+
+
 # Publishing Requests for setting Initial Pose and Goal
 
 ### Syntax
