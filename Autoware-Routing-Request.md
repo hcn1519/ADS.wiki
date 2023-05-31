@@ -1,3 +1,25 @@
+# Publishing Requests for setting Initial Pose and Goal
+
+### Syntax
+
+```
+ros2 topic pub /topic_name message_type "message content in yaml format"
+```
+
+### Initial Pose
+
+```
+ros2 topic pub --once /initialpose geometry_msgs/PoseWithCovarianceStamped "{header: {stamp: {sec: 1685490407, nanosec: 556844696}, frame_id: 'map'}, pose: {pose: {position: {x: 87010.9296875, y: 41580.85546875, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: -0.2816087421289483, w: 0.9595293202172362}}, covariance: [0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06853891909122467]}}"
+```
+
+### Goal
+
+```
+ros2 topic pub --once /planning/mission_planning/echo_back_goal_pose geometry_msgs/PoseStamped "{header: {stamp: {sec: 1685493097, nanosec: 689527049}, frame_id: map}, pose: {position: {x: 86942.03125, y: 41253.63671875, z: -7.446250215552671}, orientation: {x: 0.0, y: 0.0, z: 0.9921539534732862, w: 0.12502212847063646}}}"
+```
+
+
+
 ## Initial Pose Setup Log
 
 
