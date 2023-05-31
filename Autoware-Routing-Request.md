@@ -15,10 +15,8 @@ ros2 topic pub --once /initialpose geometry_msgs/PoseWithCovarianceStamped "{hea
 ### Goal
 
 ```shell
-ros2 topic pub --once /planning/mission_planning/echo_back_goal_pose geometry_msgs/PoseStamped "{header: {stamp: {sec: 1685493097, nanosec: 689527049}, frame_id: map}, pose: {position: {x: 86942.03125, y: 41253.63671875, z: -7.446250215552671}, orientation: {x: 0.0, y: 0.0, z: 0.9921539534732862, w: 0.12502212847063646}}}"
+ros2 topic pub --once /rviz2/automatic_goal/goal geometry_msgs/PoseStamped "{header: {stamp: {sec: 1685493097, nanosec: 689527049}, frame_id: map}, pose: {position: {x: 86942.03125, y: 41253.63671875, z: -7.446250215552671}, orientation: {x: 0.0, y: 0.0, z: 0.9921539534732862, w: 0.12502212847063646}}}"
 ```
-
-
 
 ## Initial Pose Setup Log
 
