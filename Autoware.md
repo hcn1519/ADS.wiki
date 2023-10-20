@@ -5,8 +5,14 @@
 
 ## Tested Version
 
-- ubuntu 20.04
-- ROS 2 humble
+- ubuntu 22.04
+- [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
+
+# Docker installation for development
+
+- Since We cannot use 
+
+- This 
 
 # Tips for building Autoware
 
