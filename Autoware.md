@@ -131,7 +131,7 @@ Building Autoware will fail if the machine lacks memory, especially building sim
 MAKEFLAGS="-j4 -l3" colcon build --executor sequential --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
-2. Scenario simulator unable to play ego car’s trajectory.
+2. Scenario simulator is unable to play ego car’s trajectory.
 
 The sample scenario in Autoware (`sample.yaml`) reproduces three different scenarios. Autoware turns the simulator on and off each time it plays a new scenario. However, sometimes the simulator does not turn off correctly. In this case, you can use the command below to kill the remaining processes. (It will kill `ros` related processes.)
 - https://github.com/tier4/scenario_simulator_v2/issues/974
