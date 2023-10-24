@@ -8,9 +8,40 @@
 - ubuntu 22.04
 - [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
 
-# Docker installation for development
+# Docker installation for development with simulator
 
 - We cannot use quick start docker image, since it does not include simulator module.
+
+1. Clone repository
+
+```shell
+cd username
+git clone https://github.com/autowarefoundation/autoware.git
+```
+
+2. Create map dataset in the same directory with autoware directory 
+
+```shell
+mkdir autoware_map
+```
+
+3. Install map dataset into ``autoware_map` directory
+
+```shell
+cd username # move where autoware, autoware_map directories are located
+rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
+-- ghcr.io/autowarefoundation/autoware-universe:humble-latest-cuda
+```
+
+- Create src directory in `autoware/`
+
+```shell
+mkdir src
+vcs import src < autoware.repos  
+vcs import src < simulator.repos
+```
+
+source /opt/ros/humble/setup.bash
 
 # Tips for building Autoware
 
@@ -19,14 +50,15 @@
 ```shell
 cd username # move where autoware, autoware_map directories are located
 rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
--- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
+-- ghcr.io/autowarefoundation/autoware-universe:humble-latest-cuda
+
+rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
+cab0a9605f23:humble-latest-cuda
 ```
 
 ```shell
 cd username # move where autoware, autoware_map directories are located
 rocker --nvidia --x11 --user --volume ./autoware_map \
--- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt-cuda
-rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt-cuda
 ```
 
