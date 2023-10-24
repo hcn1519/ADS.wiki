@@ -24,6 +24,12 @@ rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
 ```
 
+```shell
+cd username # move where autoware, autoware_map directories are located
+rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
+-- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt-cuda
+```
+
 2. If you want to run a simulator, fetch `simulator.repos`.
 
 - create src directory in `autoware/`
