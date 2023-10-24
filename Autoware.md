@@ -10,7 +10,13 @@
 
 # Docker installation for development with simulator
 
-- We cannot use quick start docker image, since it does not include simulator module.
+- We cannot use quick start docker image, since it does not include simulator module. So, in this guide, I will explain how to install it using non prebuilt docker image.
+
+## Prerequisites
+
+[Install dependencies](https://autowarefoundation.github.io/autoware-documentation/main/installation/autoware/docker-installation-devel/#installing-dependencies-manually) before you move on.
+
+## Installation
 
 1. Clone repository
 
@@ -19,60 +25,42 @@ cd username
 git clone https://github.com/autowarefoundation/autoware.git
 ```
 
-2. Create map dataset in the same directory with autoware directory 
+2. Create `autoware_map` and download map data
+
+> Note: You can create it anywhere. Just specify that directory as an additional volume when running docker.
 
 ```shell
 mkdir autoware_map
 ```
 
-3. Install map dataset into ``autoware_map` directory
+Download the map from [here](https://autowarefoundation.github.io/autoware-documentation/main/tutorials/ad-hoc-simulation/planning-simulation/) and locate them in the directory.
+
+3. Pull docker image
+
+```shell
+docker pull ghcr.io/autowarefoundation/autoware-universe:latest-cuda
+```
+
+> Note: there is a `humble-latest-cuda` image, but this does not work. It sounds unwieldy, but `latest-cuda` works in `humble` ROS environment.
+
+4. Launch docker
 
 ```shell
 cd username # move where autoware, autoware_map directories are located
 rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
--- ghcr.io/autowarefoundation/autoware-universe:humble-latest-cuda
+-- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
 ```
 
-- Create src directory in `autoware/`
+5. Create src directory in `autoware/` and import autoware.universe, simulator source code
 
 ```shell
+cd somePath/autoware/
 mkdir src
 vcs import src < autoware.repos  
 vcs import src < simulator.repos
 ```
 
-source /opt/ros/humble/setup.bash
-
-# Tips for building Autoware
-
-1. We cannot run a simulator with docker for a quick start.
-
-```shell
-cd username # move where autoware, autoware_map directories are located
-rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
--- ghcr.io/autowarefoundation/autoware-universe:humble-latest-cuda
-
-rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
-cab0a9605f23:humble-latest-cuda
-```
-
-```shell
-cd username # move where autoware, autoware_map directories are located
-rocker --nvidia --x11 --user --volume ./autoware_map \
--- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt-cuda
-```
-
-2. If you want to run a simulator, fetch `simulator.repos`.
-
-- create src directory in `autoware/`
-
-```shell
-mkdir src
-vcs import src < autoware.repos  
-vcs import src < simulator.repos
-```
-
-3. Make sure you are not skipping update `ros` packages before building the Autoware
+6. Update dependencies
 
 ```shell
 sudo apt update
@@ -80,13 +68,31 @@ rosdep update
 rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 ```
 
-4. Make sure you are sourcing the workspace setup script when executing the Autoware
+7. Build Autoware using colcon
+
+```shell
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
+- [Troubleshooting](https://autowarefoundation.github.io/autoware-documentation/main/support/troubleshooting/#build-issues)
+
+8. Source the workspace setup script
 
 ```shell
 source install/setup.bash
 ```
 
-5. Command for running the simulator
+7. Run sample planning
+
+```shell
+ros2 launch autoware_launch planning_simulator.launch.xml \
+map_path:=../autoware_map/sample-map-planning \
+vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
+```
+
+# Tips for building Autoware
+
+Command for running the simulator
 
 - Simply running Autoware simulator with a sample map
 
