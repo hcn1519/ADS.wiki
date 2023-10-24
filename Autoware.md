@@ -3,14 +3,15 @@
 - Autoware docker - [Autoware Docker Installation](https://autowarefoundation.github.io/autoware-documentation/main/installation/autoware/docker-installation/)
 - simulator - [tier4 - quick start](https://tier4.github.io/scenario_simulator_v2-docs/user_guide/QuickStart/)
 
-## Tested Version
-
-- ubuntu 22.04
-- [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
 
 # Docker installation for development with simulator
 
 - We cannot use quick start docker image, since it does not include simulator module. So, in this guide, I will explain how to install it using non prebuilt docker image.
+
+## Tested Version
+
+- ubuntu 22.04
+- [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
 
 ## Prerequisites
 
