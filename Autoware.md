@@ -10,9 +10,7 @@
 
 # Docker installation for development
 
-- Since We cannot use 
-
-- This 
+- We cannot use quick start docker image, since it does not include simulator module.
 
 # Tips for building Autoware
 
@@ -26,6 +24,8 @@ rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
 
 ```shell
 cd username # move where autoware, autoware_map directories are located
+rocker --nvidia --x11 --user --volume ./autoware_map \
+-- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt-cuda
 rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt-cuda
 ```
@@ -62,6 +62,10 @@ source install/setup.bash
 source ./install/setup.bash
 ros2 launch autoware_launch planning_simulator.launch.xml \
 map_path:=../autoware_map/sample-map-planning \
+vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
+
+ros2 launch autoware_launch planning_simulator.launch.xml \
+map_path:=$HOME/Desktop/changnam/autoware_map/sample-map-planning \
 vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
 ```
 
