@@ -1,20 +1,37 @@
 # Planning
 
-## 
+## File Information
+
+### Command 
 
 ```
-header {
-  timestamp_sec: 1683537142.6663911
-  module_name: "planning"
-  sequence_num: 32
-}
-decision {
-  main_decision {
-    not_ready {
-      reason: "routing not ready"
-    }
-  }
-}
+cyber_record info -f gen_143_sce_4.00000
+```
+
+### Result
+
+```
+record_file: gen_143_sce_4.00000
+version:     1.0
+begin_time:  2023-05-08 02:12:21.770457
+end_time:    2023-05-08 02:12:51.788994
+duration:    30.02 s
+size:        27.26 MByte
+message_number: 1257
+channel_number: 12
+
+/apollo/perception/obstacles          , apollo.perception.PerceptionObstacles , 272
+/apollo/routing_request               , apollo.routing.RoutingRequest         , 1
+/apollo/perception/traffic_light      , apollo.perception.TrafficLightDetection, 28
+/apollo/monitor                       , apollo.common.monitor.MonitorMessage  , 1
+/apollo/routing_response              , apollo.routing.RoutingResponse        , 1
+/apollo/routing_response_history      , apollo.routing.RoutingResponse        , 25
+/apollo/planning                      , apollo.planning.ADCTrajectory         , 107
+/apollo/planning/learning_data        , apollo.planning.PlanningLearningData  , 0
+/apollo/prediction                    , apollo.prediction.PredictionObstacles , 224
+/apollo/prediction/perception_obstacles, apollo.perception.PerceptionObstacles , 0
+/apollo/localization/pose             , apollo.localization.LocalizationEstimate, 299
+/apollo/canbus/chassis                , apollo.canbus.Chassis                 , 299
 ```
 
 ## Routing
