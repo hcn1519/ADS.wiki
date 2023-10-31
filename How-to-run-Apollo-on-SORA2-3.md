@@ -81,7 +81,7 @@ These codes come from `/docker/scripts/dev_start.sh`'s 30-33 lines.
 ./scripts/bootstrap.sh
 ```
 
-Tips
+## Extra Usage Tips
 
 ### Stop DreamView
 
