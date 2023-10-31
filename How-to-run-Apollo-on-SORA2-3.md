@@ -81,4 +81,16 @@ These codes come from `/docker/scripts/dev_start.sh`'s 30-33 lines.
 ./scripts/bootstrap.sh
 ```
 
-Now you are ready to use Apollo!
+Tips
+
+### Stop DreamView
+
+```
+./scripts/bootstrap.sh stop
+```
+
+### Play cyber record
+
+```
+cyber_recorder play -f ADS_DataSet/sample_scenorita_records/gen_143_sce_4.00000 --loop
+```
