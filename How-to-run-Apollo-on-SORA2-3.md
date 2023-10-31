@@ -83,6 +83,12 @@ These codes come from `/docker/scripts/dev_start.sh`'s 30-33 lines.
 
 ## Extra Usage Tips
 
+### Stop all running docker container
+
+```shell
+docker stop $(docker ps -a -q)
+```
+
 ### Stop DreamView
 
 ```
