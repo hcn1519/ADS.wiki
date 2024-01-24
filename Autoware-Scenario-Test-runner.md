@@ -10,7 +10,58 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
   vehicle_model:=sample_vehicle
 ```
 
+```
+[INFO] [launch]: Default logging verbosity is set to INFO
+architecture_type       := awf/universe
+autoware_launch_file    := planning_simulator.launch.xml
+autoware_launch_package := autoware_launch
+global_frame_rate       := 30.0
+global_real_time_factor := 1.0
+global_timeout          := 180
+initialize_duration     := 30
+launch_autoware         := True
+launch_rviz             := False
+output_directory        := /tmp
+port                    := 5555
+record                  := false
+rviz_config             := 
+scenario                := $(find-pkg-share scenario_test_runner)/scenario/sample.yaml
+sensor_model            := sample_sensor_kit
+sigterm_timeout         := 8
+vehicle_model           := sample_vehicle
+workflow                := /dev/null
+```
 - [other samples](https://github.com/tier4/scenario_simulator_v2/tree/master/test_runner/scenario_test_runner/scenario)
+
+```shell
+ros2 launch scenario_test_runner scenario_test_runner.launch.py \
+  architecture_type:=awf/universe \
+  record:=false \
+  scenario:='$(find-pkg-share scenario_test_runner)/scenario/sample.yaml' \
+  sensor_model:=sample_sensor_kit \
+  vehicle_model:=sample_vehicle
+```
+
+```
+architecture_type       := awf/universe
+autoware_launch_file    := planning_simulator.launch.xml
+autoware_launch_package := autoware_launch
+global_frame_rate       := 30.0
+global_real_time_factor := 1.0
+global_timeout          := 180
+initialize_duration     := 30
+launch_autoware         := True
+launch_rviz             := False
+output_directory        := /tmp
+port                    := 5555
+record                  := false
+rviz_config             := 
+scenario                := $(find-pkg-share scenario_test_runner)/scenario/RoutingAction.FollowTrajectoryAction-straight-pedestrian.yaml
+sensor_model            := sample_sensor_kit
+sigterm_timeout         := 8
+vehicle_model           := sample_vehicle
+workflow                := /dev/null
+```
 
 # TroubleShooting
 
