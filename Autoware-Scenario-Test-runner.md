@@ -69,6 +69,18 @@ workflow                := /dev/null
 
 - There are [other samples](https://github.com/tier4/scenario_simulator_v2/tree/master/test_runner/scenario_test_runner/scenario), but not all of them is running on the Autoware environment.
 
+# Record and Replay scenarios
+
+- Set argument `record` to true when you run scenarios.
+
+```
+ros2 launch scenario_test_runner scenario_test_runner.launch.py \
+  architecture_type:=awf/universe \
+  record:=true \
+  scenario:='$(find-pkg-share scenario_test_runner)/scenario/RoutingAction.FollowTrajectoryAction-autoware.yaml' \
+  sensor_model:=sample_sensor_kit \
+  vehicle_model:=sample_vehicle
+```
 
 # TroubleShooting
 
