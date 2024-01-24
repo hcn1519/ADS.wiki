@@ -108,17 +108,6 @@ map_path:=$HOME/Desktop/changnam/autoware_map/sample-map-planning \
 vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
 ```
 
-## Running predefined scenarios
-
-```shell
-ros2 launch scenario_test_runner scenario_test_runner.launch.py \
-  architecture_type:=awf/universe \
-  record:=false \
-  scenario:='$(find-pkg-share scenario_test_runner)/scenario/sample.yaml' \
-  sensor_model:=sample_sensor_kit \
-  vehicle_model:=sample_vehicle
-```
-
 # Trouble Shooting
 
 1. Insufficient memory for building Autoware
@@ -138,22 +127,6 @@ The sample scenario in Autoware (`sample.yaml`) reproduces three different scena
 
 ```shell
 ps aux | grep ros | head -n -1 | awk '{ print $2 }' | xargs kill -9
-```
-
-3. `ModuleNotFoundError`
-
-You can encounter error like below, once you run scenario runner.
-
-```
-[scenario_test_runner.py-1] import xmlschema [scenario_test_runner.py-1] ModuleNotFoundError: No module named 'xmlschema'
-```
-
-- Run below commands and execute scenario again.
-
-```shell
-sudo apt update
-rosdep update
-rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 ```
 
 # AWSIM
