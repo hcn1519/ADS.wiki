@@ -69,7 +69,9 @@ workflow                := /dev/null
 
 - There are [other samples](https://github.com/tier4/scenario_simulator_v2/tree/master/test_runner/scenario_test_runner/scenario), but not all of them is running on the Autoware environment.
 
-# Record and Replay scenarios
+# Record and Replay Scenarios
+
+## Recording
 
 - Set argument `record` to true when you run scenarios.
 
@@ -81,6 +83,10 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
   sensor_model:=sample_sensor_kit \
   vehicle_model:=sample_vehicle
 ```
+
+## Replaying
+
+- [Driving Log Replayer](https://tier4.github.io/driving_log_replayer/quick_start/installation/)
 
 # TroubleShooting
 
