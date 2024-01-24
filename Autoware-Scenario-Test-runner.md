@@ -10,6 +10,8 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
   vehicle_model:=sample_vehicle
 ```
 
+- [other samples](https://github.com/tier4/scenario_simulator_v2/tree/master/test_runner/scenario_test_runner/scenario)
+
 # TroubleShooting
 
 1. `ModuleNotFoundError`
