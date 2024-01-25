@@ -1,5 +1,5 @@
 
-# Running predefined scenarios
+# Running Predefined scenarios
 
 ## Example 1
 
