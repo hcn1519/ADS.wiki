@@ -97,9 +97,13 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
 
 - [Rosbag replay simulation](https://autowarefoundation.github.io/autoware-documentation/main/tutorials/ad-hoc-simulation/rosbag-replay-simulation/#rosbag-replay-simulation)
 
+To play rosbag2 you need to open up 2 different shells. One is for running Autoware with simulator and the other is for playing rosbag.
+
 ```shell
 docker exec -it container_id /bin/bash
 ```
+
+- First Shell - Run Autoware with the map. Map should be same as the one you used for running scenario.
 
 ```
 ros2 launch autoware_launch logging_simulator.launch.xml \
@@ -107,6 +111,14 @@ ros2 launch autoware_launch logging_simulator.launch.xml \
   vehicle_model:=sample_vehicle \
   sensor_model:=sample_sensor_kit
 ```
+
+- Second Shell - If you succeed to record, the output rosbag data would be located in `output_directory`.(default location is `/tmp`)
+
+```shell
+ros2 bag play /tmp/sample.db3 -r 0.2 -s sqlite3
+```
+
+ 
 - [Driving Log Replayer](https://tier4.github.io/driving_log_replayer/quick_start/installation/)
 
 # TroubleShooting
