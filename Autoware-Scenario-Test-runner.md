@@ -97,6 +97,10 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
 
 - [Rosbag replay simulation](https://autowarefoundation.github.io/autoware-documentation/main/tutorials/ad-hoc-simulation/rosbag-replay-simulation/#rosbag-replay-simulation)
 
+```shell
+docker exec -it container_id /bin/bash
+```
+
 ```
 ros2 launch autoware_launch logging_simulator.launch.xml \
   map_path:=./autoware_map/sample-map-rosbag \
