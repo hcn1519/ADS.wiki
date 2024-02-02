@@ -115,7 +115,7 @@ ros2 launch autoware_launch logging_simulator.launch.xml \
 - Second Shell - If you succeed to record, the output rosbag data would be located in `output_directory`.(default location is `/tmp`)
 
 ```shell
-ros2 bag play /tmp/sample.db3 -r 0.2 -s sqlite3
+ros2 bag play /tmp//scenario_test_runner/sample/sample_0/sample_0_0.db3 -r 0.2 -s sqlite3
 ```
 
  
