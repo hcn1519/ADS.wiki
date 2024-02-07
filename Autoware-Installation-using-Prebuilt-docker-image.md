@@ -40,7 +40,7 @@ rocker --nvidia --x11 --user --volume ./autoware_map \
 
 4. Create `src` directory in `autoware/` and import simulator source code
 
-> If your repository does not have `simulator.repos` at `autoware/`, create one and import it.
+> If your repository does not have `simulator.repos` at `autoware/`, create one and import it.([simulator.repos](https://github.com/autowarefoundation/autoware/blob/main/simulator.repos))
 
 ```
 echo 'repositories:
