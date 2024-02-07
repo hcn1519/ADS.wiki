@@ -40,6 +40,16 @@ rocker --nvidia --x11 --user --volume ./autoware_map \
 
 4. Create `src` directory in `autoware/` and import simulator source code
 
+> If your repository does not have `simulator.repos` at `autoware/`, create one and import it.
+
+```
+echo 'repositories:
+  simulator/scenario_simulator:
+    type: git
+    url: https://github.com/tier4/scenario_simulator_v2.git
+    version: master' > simulator.repos
+```
+
 ```shell
 cd somePath/autoware/
 mkdir src
