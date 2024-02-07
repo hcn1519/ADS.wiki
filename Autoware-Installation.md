@@ -54,11 +54,27 @@ rosdep update
 rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 ```
 
-6. Build Autoware using colcon
+6. Build Autoware simulator package using colcon
 
 ```shell
 colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
+
+7. Source the workspace setup script
+
+```shell
+source install/setup.bash
+```
+
+8. Run sample planning
+
+```shell
+ros2 launch autoware_launch planning_simulator.launch.xml \
+map_path:=../autoware_map/sample-map-planning \
+vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
+```
+
+
 
 # Docker installation for development with simulator
 
