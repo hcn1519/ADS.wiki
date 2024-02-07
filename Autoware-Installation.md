@@ -5,25 +5,30 @@
 
 # Installation
 
-- It describes how to install Autoware.
+- It describes how to install Autoware using docker image.
 
 ## Using Prebuilt image
 
-- Your major task is running/replaying simulator on top of the simulator, I recommend you to use prebuilt image that autoware release.
-
-
-- If you don't want to check source code directly, and 
+- Your major task is running/replaying simulator on top of the Autoware, I recommend you to use [prebuilt image](https://github.com/autowarefoundation/autoware/pkgs/container/autoware-universe) that Autoware release. You will save a lot of time and skip many build issues.
 
 ## Tested Version
 
 - ubuntu 22.04
 - [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
 
-## Prerequisites
+1. Download image
 
-[Install dependencies](https://autowarefoundation.github.io/autoware-documentation/main/installation/autoware/docker-installation-devel/#installing-dependencies-manually) before you move on.
+```
+rocker --nvidia --x11 --user --volume $HOME/autoware_map -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
+```
 
+2. Launch docker
 
+```shell
+cd username # move where autoware, autoware_map directories are located
+rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
+-- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
+```
 
 # Docker installation for development with simulator
 
