@@ -9,7 +9,7 @@
 
 ## Using Prebuilt image
 
-- Your major task is running/replaying simulator on top of the Autoware, I recommend you to use [prebuilt image](https://github.com/autowarefoundation/autoware/pkgs/container/autoware-universe) that Autoware release. You will save a lot of time and skip many build issues.
+- If your major task is running/replaying simulator on top of the Autoware, you can start with [prebuilt image](https://github.com/autowarefoundation/autoware/pkgs/container/autoware-universe) that Autoware release. You will save a lot of time and skip many build issues.
 
 ## Tested Version
 
@@ -18,16 +18,46 @@
 
 1. Download image
 
-```
-rocker --nvidia --x11 --user --volume $HOME/autoware_map -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
+```shell
+docker pull ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
 ```
 
-2. Launch docker
+2. Create `autoware_map` and download map data
+
+> Note: You can create it anywhere. Just specify that directory as an additional volume when running docker.
+
+```shell
+mkdir autoware_map
+```
+
+3. Launch docker
 
 ```shell
 cd username # move where autoware, autoware_map directories are located
-rocker --nvidia --x11 --user --volume ./autoware --volume ./autoware_map \
--- ghcr.io/autowarefoundation/autoware-universe:latest-cuda
+rocker --nvidia --x11 --user --volume ./autoware_map \
+-- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
+```
+
+4. Create src directory in `autoware/` and import simulator source code
+
+```shell
+cd somePath/autoware/
+mkdir src
+vcs import src < simulator.repos
+```
+
+5. Update dependencies
+
+```shell
+sudo apt update
+rosdep update
+rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
+```
+
+6. Build Autoware using colcon
+
+```shell
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
 # Docker installation for development with simulator
