@@ -73,11 +73,7 @@ map_path:=../autoware_map/sample-map-planning \
 vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
 ```
 
-
-
-# Docker installation for development with simulator
-
-- We cannot use quick start docker image, since it does not include simulator module. So, in this guide, I will explain how to install it using non prebuilt docker image.
+# Installation Using Autoware Development Docker Image
 
 ## Tested Version
 
