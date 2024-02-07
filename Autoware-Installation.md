@@ -3,11 +3,7 @@
 - Autoware docker - [Autoware Docker Installation](https://autowarefoundation.github.io/autoware-documentation/main/installation/autoware/docker-installation/)
 - simulator - [tier4 - quick start](https://tier4.github.io/scenario_simulator_v2-docs/user_guide/QuickStart/)
 
-# Installation
-
-- It describes how to install Autoware using docker image.
-
-## Using Prebuilt image
+# Installation Using Autoware Prebuilt Docker Image
 
 - If your major task is running/replaying simulator on top of the Autoware, you can start with [prebuilt image](https://github.com/autowarefoundation/autoware/pkgs/container/autoware-universe) that Autoware release. You can save a lot of time by skipping many build issues.
 
@@ -16,13 +12,15 @@
 - ubuntu 22.04
 - [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
 
-1. Download image
+## Installation
+
+1. Download docker image
 
 ```shell
 docker pull ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
 ```
 
-2. Create `autoware_map` and download map data
+2. Create `autoware_map` directory and download map data
 
 > Note: You can create it anywhere. Just specify that directory as an additional volume when running docker.
 
@@ -32,13 +30,14 @@ mkdir autoware_map
 
 3. Launch docker
 
+
 ```shell
 cd username # move where autoware_map directory is located
 rocker --nvidia --x11 --user --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
 ```
 
-4. Create src directory in `autoware/` and import simulator source code
+4. Create `src` directory in `autoware/` and import simulator source code
 
 ```shell
 cd somePath/autoware/
