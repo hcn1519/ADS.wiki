@@ -9,7 +9,7 @@
 
 ## Using Prebuilt image
 
-- If your major task is running/replaying simulator on top of the Autoware, you can start with [prebuilt image](https://github.com/autowarefoundation/autoware/pkgs/container/autoware-universe) that Autoware release. You will save a lot of time and skip many build issues.
+- If your major task is running/replaying simulator on top of the Autoware, you can start with [prebuilt image](https://github.com/autowarefoundation/autoware/pkgs/container/autoware-universe) that Autoware release. You can save a lot of time by skipping many build issues.
 
 ## Tested Version
 
@@ -33,7 +33,7 @@ mkdir autoware_map
 3. Launch docker
 
 ```shell
-cd username # move where autoware, autoware_map directories are located
+cd username # move where autoware_map directory is located
 rocker --nvidia --x11 --user --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
 ```
