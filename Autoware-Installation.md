@@ -11,6 +11,7 @@
 
 - ubuntu 22.04
 - [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
+- NVIDIA cuda
 
 ## Installation
 
@@ -75,10 +76,13 @@ vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
 
 # Installation Using Autoware Development Docker Image
 
+- If you want to modify Autoware source code and see the change of your modification, you need to use Autoware development image. Make sure that you need to use this image or not, because you can encounter several build issues.
+
 ## Tested Version
 
 - ubuntu 22.04
 - [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
+- NVIDIA cuda
 
 ## Prerequisites
 
