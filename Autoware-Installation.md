@@ -3,6 +3,27 @@
 - Autoware docker - [Autoware Docker Installation](https://autowarefoundation.github.io/autoware-documentation/main/installation/autoware/docker-installation/)
 - simulator - [tier4 - quick start](https://tier4.github.io/scenario_simulator_v2-docs/user_guide/QuickStart/)
 
+# Installation
+
+- It describes how to install Autoware.
+
+## Using Prebuilt image
+
+- Your major task is running/replaying simulator on top of the simulator, I recommend you to use prebuilt image that autoware release.
+
+
+- If you don't want to check source code directly, and 
+
+## Tested Version
+
+- ubuntu 22.04
+- [ROS 2 humble](https://docs.ros.org/en/foxy/Releases.html)
+
+## Prerequisites
+
+[Install dependencies](https://autowarefoundation.github.io/autoware-documentation/main/installation/autoware/docker-installation-devel/#installing-dependencies-manually) before you move on.
+
+
 
 # Docker installation for development with simulator
 
