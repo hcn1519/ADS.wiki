@@ -38,6 +38,11 @@ rocker --nvidia --x11 --user --volume ./autoware_map \
 -- ghcr.io/autowarefoundation/autoware-universe:humble-latest-prebuilt
 ```
 
+```
+rocker --nvidia --x11 --user --volume ./autoware_map \
+-- hcn1519/humble-202402-prebuilt-cuda-with-simulator:latest
+```
+
 4. Create `src` directory in `autoware/` and import simulator source code
 
 > If your repository does not have `simulator.repos` at `autoware/`, create one and import it.([simulator.repos](https://github.com/autowarefoundation/autoware/blob/main/simulator.repos))
