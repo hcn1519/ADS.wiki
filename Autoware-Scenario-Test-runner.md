@@ -67,6 +67,15 @@ vehicle_model           := sample_vehicle
 workflow                := /dev/null
 ```
 
+```shell
+ros2 launch scenario_test_runner scenario_test_runner.launch.py \
+  architecture_type:=awf/universe \
+  record:=false \
+  scenario:='$(find-pkg-share scenario_test_runner)/scenario/collision.yaml' \
+  sensor_model:=sample_sensor_kit \
+  vehicle_model:=sample_vehicle
+```
+
 - There are [other samples](https://github.com/tier4/scenario_simulator_v2/tree/master/test_runner/scenario_test_runner/scenario), but not all of them is running on the Autoware environment.
 
 # Record and Replay Scenarios
