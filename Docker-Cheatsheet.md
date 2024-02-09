@@ -21,5 +21,5 @@ docker rm image <container-id>
 
 ```shell
 docker run -it --mount type=bind,source="$(pwd)",target=/ads_record_reader 6f0050135292
-docker run -it --mount type=bind,source=./ADSRecordReader,target=/ads_record_reader 6f0050135292
+docker run -it --mount type=bind,source=./ADSRecordConverter,target=/ads_record_converter 6f0050135292
 ```
