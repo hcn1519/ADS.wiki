@@ -147,3 +147,9 @@ sudo apt update
 rosdep update
 rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 ```
+
+```
+[openscenario_interpreter_node-3] [ERROR] [1709771398.945031661] [simulation.concealer_user]: Shutting down Autoware: (2/3) Autoware launch process does not respond. Kill it.
+[openscenario_interpreter_node-3] [INFO] [1709771398.948498331] [simulation.concealer_user]: Shutting down Autoware: (3/3) Waiting for Autoware to be exited.
+[openscenario_interpreter_node-3] [INFO] [1709771399.085419649] [simulation.openscenario_interpreter]: AutowareError: Simulator waited for the Autoware state to transition to WaitingForRoute, but time is up. The current Autoware state is INITIALIZING.
+```
