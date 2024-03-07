@@ -18,5 +18,5 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py   architecture_t
 ```
 
 ```
-ros2 launch scenario_test_runner scenario_test_runner.launch.py   architecture_type:=awf/universe   record:=false   scenario:='../scenarios/borregas_manual_edit.yaml'   sensor_model:=sample_sensor_kit   vehicle_model:=sample_vehicle
+ros2 launch scenario_test_runner scenario_test_runner.launch.py   architecture_type:=awf/universe   record:=false   scenario:='../scenarios/borregas_edit.yaml'   sensor_model:=sample_sensor_kit   vehicle_model:=sample_vehicle
 ```
