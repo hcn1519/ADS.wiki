@@ -153,3 +153,6 @@ rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 [openscenario_interpreter_node-3] [INFO] [1709771398.948498331] [simulation.concealer_user]: Shutting down Autoware: (3/3) Waiting for Autoware to be exited.
 [openscenario_interpreter_node-3] [INFO] [1709771399.085419649] [simulation.openscenario_interpreter]: AutowareError: Simulator waited for the Autoware state to transition to WaitingForRoute, but time is up. The current Autoware state is INITIALIZING.
 ```
+![Screenshot from 2024-03-06 16-31-49](https://github.com/hcn1519/ADS/assets/13018877/9fcd7dc9-bb63-400e-9c01-3feaf4877b02)
+
+
