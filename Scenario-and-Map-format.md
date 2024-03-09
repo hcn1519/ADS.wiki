@@ -1,0 +1,1 @@
+Organize scenario and map used by different simulator and ADS.
