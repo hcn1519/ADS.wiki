@@ -1,0 +1,13 @@
+```shell
+rocker --nvidia --x11 --user --volume ./autoware_map --volume ./scenarios  \
+-- hcn1519/humble-202402-prebuilt-cuda-with-simulator:latest
+```
+
+```shell
+ros2 launch -d scenario_test_runner scenario_test_runner.launch.py \
+  architecture_type:=awf/universe \
+  record:=false \
+  scenario:='./scenarios/story.yaml' \
+  sensor_model:=sample_sensor_kit \
+  vehicle_model:=sample_vehicle
+```
