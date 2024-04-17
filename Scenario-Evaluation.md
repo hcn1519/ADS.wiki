@@ -4,7 +4,7 @@ rocker --nvidia --x11 --user --volume ./autoware_map --volume ./scenarios  \
 ```
 
 ```shell
-ros2 launch -d scenario_test_runner scenario_test_runner.launch.py \
+ros2 launch scenario_test_runner scenario_test_runner.launch.py \
   architecture_type:=awf/universe \
   record:=false \
   scenario:='./scenarios/story.yaml' \
