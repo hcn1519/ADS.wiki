@@ -11,3 +11,13 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
   sensor_model:=sample_sensor_kit \
   vehicle_model:=sample_vehicle
 ```
+
+```shell
+ros2 launch scenario_test_runner scenario_test_runner.launch.py \
+  architecture_type:=awf/universe/20230906 \
+  record:=false \
+  scenario:='./scenarios/story.yaml' \
+  sensor_model:=sample_sensor_kit \
+  vehicle_model:=sample_vehicle
+```
+
