@@ -95,6 +95,10 @@ docker stop $(docker ps -a -q)
 ./scripts/bootstrap.sh stop
 ```
 
+```
+http://localhost:8899
+```
+
 ### Play cyber record
 
 ```
