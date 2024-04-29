@@ -55,6 +55,14 @@ echo 'repositories:
     version: master' > simulator.repos
 ```
 
+```
+echo 'repositories:
+  simulator/scenario_simulator:
+    type: git
+    url: https://github.com/tier4/scenario_simulator_v2.git
+    version: master' | sudo tee simulator.repos > /dev/null
+```
+
 ```shell
 cd somePath/autoware/
 mkdir src
