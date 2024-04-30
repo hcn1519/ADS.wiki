@@ -21,3 +21,13 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
   vehicle_model:=sample_vehicle
 ```
 
+## Workflow
+```shell
+ros2 launch scenario_test_runner scenario_test_runner.launch.py \
+  architecture_type:=awf/universe/20230906 \
+  record:=false \
+  sensor_model:=sample_sensor_kit \
+  vehicle_model:=sample_vehicle \
+  workflow:='./scenarios/test-workflow.yaml'
+```
+
