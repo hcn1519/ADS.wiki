@@ -31,3 +31,12 @@ ros2 launch scenario_test_runner scenario_test_runner.launch.py \
   workflow:='./scenarios/test-workflow.yaml'
 ```
 
+## Transformation
+
+```shell
+export PYTHONPATH=$(pwd)/.venv/
+```
+
+```shell
+poetry run python3 scripts/run_transformer.py ../ADS_Dataset/ ./scripts/
+```
