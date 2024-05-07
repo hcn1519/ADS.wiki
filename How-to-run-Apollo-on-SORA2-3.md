@@ -46,10 +46,10 @@ cd [your username]
 git clone https://github.com/ApolloAuto/apollo
 ```
 
-2. Switch your branch to stable version(tag `8.0.0`).
+2. Switch your branch to stable version(tag `9.0.0`).
 
 ```
-git checkout -b tag-8.0.0 8.0.0
+git checkout -b v9.0.0 v9.0.0
 ```
 
 Since we have restricted permissions to run sudo command in SORA2/3, we cannot execute Apollo's docker setup scripts like `docker/dev_start.sh` and `docker/dev_into.sh`. To resolve issue, we use another scripts from here.([UCI-SORA-LAB](https://github.com/UCI-SORA-LAB/apollo/tree/automation/docker/scripts)) 
@@ -59,10 +59,10 @@ Since we have restricted permissions to run sudo command in SORA2/3, we cannot e
 4. Replace values of `sudo_dev_start.sh` [34-37](https://github.com/UCI-SORA-LAB/apollo/blob/automation/docker/scripts/sudo_dev_start.sh#L34-L37) lines to below code.
 
 ```
-VERSION_X86_64="dev-x86_64-18.04-20221124_1708"
+VERSION_X86_64="dev-x86_64-18.04-20230831_1143"
 TESTING_VERSION_X86_64="dev-x86_64-18.04-testing-20210112_0008"
 
-VERSION_AARCH64="dev-aarch64-18.04-20201218_0030"
+VERSION_AARCH64="dev-aarch64-20.04-20231024_1054"
 ```
 
 These codes come from `/docker/scripts/dev_start.sh`'s 30-33 lines.
